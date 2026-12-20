@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 
 interface SearchablePost {
   slug: string;
@@ -10,6 +10,34 @@ interface SearchablePost {
   excerpt: string;
   date: string;
   category?: string;
+}
+
+// Static links (e.g. the self-contained /arbor/ planner) use a plain <a> for a
+// full-page navigation and are never prefetched by the Next.js router.
+function NavItem({
+  href,
+  isStatic,
+  children,
+  ...rest
+}: {
+  href: string;
+  isStatic?: boolean;
+  children: ReactNode;
+  className?: string;
+  onClick?: () => void;
+}) {
+  if (isStatic) {
+    return (
+      <a href={href} {...rest}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} {...rest}>
+      {children}
+    </Link>
+  );
 }
 
 export default function Navigation({ allPosts }: { allPosts: SearchablePost[] }) {
@@ -34,10 +62,11 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
     setSearchResults(results.slice(0, 5)); // Limit to 5 results
   }, [searchQuery, allPosts]);
 
-  const navLinks = [
+  const navLinks: { href: string; label: string; static?: boolean }[] = [
     { href: "/", label: "Home" },
     { href: "/writing", label: "Writing" },
     { href: "/projects", label: "Projects" },
+    { href: "/arbor/", label: "Arbor", static: true },
     { href: "/pottery", label: "Pottery" },
     { href: "/bookshelf", label: "Bookshelf" },
     { href: "/contact", label: "Contact" },
@@ -53,13 +82,14 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
           </Link>
 
           {/* Right-aligned Navigation and Icons */}
-          <div className="flex items-center space-x-6">
+          <div className="flex items-center space-x-6 md:space-x-3 lg:space-x-6">
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-6">
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
               {navLinks.map((link) => (
-                <Link
+                <NavItem
                   key={link.href}
                   href={link.href}
+                  isStatic={link.static}
                   className={`text-sm font-medium transition-colors ${
                     pathname === link.href
                       ? "text-zinc-900 dark:text-zinc-100"
@@ -67,7 +97,7 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
                   }`}
                 >
                   {link.label}
-                </Link>
+                </NavItem>
               ))}
             </div>
 
@@ -102,7 +132,7 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setIsSearchOpen(true)}
               onBlur={() => setTimeout(() => setIsSearchOpen(false), 200)}
-              className="px-3 py-1.5 text-sm border border-zinc-300 dark:border-zinc-700 rounded-md bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-500 dark:focus:ring-zinc-400 w-32 sm:w-40"
+              className="px-3 py-1.5 text-sm border border-zinc-300 dark:border-zinc-700 rounded-md bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-500 dark:focus:ring-zinc-400 w-32 sm:w-40 md:w-28 lg:w-40"
             />
             {isSearchOpen && searchResults.length > 0 && (
               <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md shadow-lg z-50 max-h-96 overflow-y-auto">
@@ -159,9 +189,10 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
         >
             <div className="px-4 pt-4 pb-6 space-y-4">
               {navLinks.map((link) => (
-                <Link
+                <NavItem
                   key={link.href}
                   href={link.href}
+                  isStatic={link.static}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`block text-base font-medium py-2 transition-colors ${
                     pathname === link.href
@@ -170,7 +201,7 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
                   }`}
                 >
                   {link.label}
-                </Link>
+                </NavItem>
               ))}
               <div className="pt-2 border-t border-zinc-200">
                 <Link
