@@ -1,5 +1,7 @@
 import ProjectCard from "../components/ProjectCard";
 
+export const metadata = { title: "Projects · Matthew Wong" };
+
 const projects = [
   {
     title: "Developing a Novel Dating Technique for Arctic Faults",

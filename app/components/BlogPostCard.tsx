@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { Post } from "@/lib/posts";
 
 interface BlogPostCardProps {
@@ -8,7 +8,7 @@ interface BlogPostCardProps {
 
 export default function BlogPostCard({ post }: BlogPostCardProps) {
   const formattedDate = post.date
-    ? format(new Date(post.date), "MM/dd/yyyy")
+    ? format(parseISO(post.date), "MM/dd/yyyy")
     : "";
 
   return (

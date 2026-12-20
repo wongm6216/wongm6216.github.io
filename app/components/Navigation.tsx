@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useMemo, useRef, type KeyboardEvent, type ReactNode } from "react";
 
 interface SearchablePost {
   slug: string;
@@ -43,24 +43,49 @@ function NavItem({
 export default function Navigation({ allPosts }: { allPosts: SearchablePost[] }) {
   const pathname = usePathname().replace(/\/$/, "") || "/";
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState<SearchablePost[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    if (searchQuery.trim() === "") {
-      setSearchResults([]);
-      return;
-    }
+  const trimmedQuery = searchQuery.trim();
 
-    const query = searchQuery.toLowerCase();
-    const results = allPosts.filter(
-      (post) =>
-        post.title.toLowerCase().includes(query) ||
-        post.excerpt.toLowerCase().includes(query)
-    );
-    setSearchResults(results.slice(0, 5)); // Limit to 5 results
-  }, [searchQuery, allPosts]);
+  const searchResults = useMemo(() => {
+    if (trimmedQuery === "") return [];
+    const query = trimmedQuery.toLowerCase();
+    return allPosts
+      .filter(
+        (post) =>
+          post.title.toLowerCase().includes(query) ||
+          post.excerpt.toLowerCase().includes(query)
+      )
+      .slice(0, 5); // Limit to 5 results
+  }, [trimmedQuery, allPosts]);
+
+  const openSearch = () => {
+    setIsMobileMenuOpen(false);
+    setIsSearchOpen(true);
+  };
+
+  const handleSearchKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape" && isSearchOpen) {
+      e.stopPropagation();
+      setIsSearchOpen(false);
+      if (e.target !== inputRef.current) inputRef.current?.focus();
+    } else if (
+      e.key === "ArrowDown" &&
+      e.target === inputRef.current &&
+      searchResults.length > 0
+    ) {
+      e.preventDefault();
+      if (isSearchOpen) {
+        resultsRef.current?.querySelector("a")?.focus();
+      } else {
+        openSearch();
+      }
+    }
+  };
 
   const navLinks: { href: string; label: string; static?: boolean }[] = [
     { href: "/", label: "Home" },
@@ -73,7 +98,15 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
   ];
 
   return (
-    <nav className="border-b border-zinc-200 dark:border-zinc-800 relative">
+    <nav
+      className="border-b border-zinc-200 dark:border-zinc-800 relative"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && isMobileMenuOpen) {
+          setIsMobileMenuOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 relative">
           {/* Logo/Name */}
@@ -124,22 +157,43 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
             </Link>
 
             {/* Search */}
-            <div className="relative">
+            <div
+              className="sm:relative"
+              onKeyDown={handleSearchKeyDown}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setIsSearchOpen(false);
+                }
+              }}
+            >
             <input
               type="text"
-              placeholder="Search..."
+              placeholder="Search writing..."
+              aria-label="Search writing"
+              autoComplete="off"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setIsSearchOpen(true)}
-              onBlur={() => setTimeout(() => setIsSearchOpen(false), 200)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                openSearch();
+              }}
+              onClick={openSearch}
+              ref={inputRef}
               className="px-3 py-1.5 text-sm border border-zinc-300 dark:border-zinc-700 rounded-md bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-500 dark:focus:ring-zinc-400 w-32 sm:w-40 md:w-28 lg:w-40"
             />
-            {isSearchOpen && searchResults.length > 0 && (
-              <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md shadow-lg z-50 max-h-96 overflow-y-auto">
-                {searchResults.map((post) => (
+            {isSearchOpen && trimmedQuery !== "" && (
+              <div ref={resultsRef} onMouseDown={(e) => e.preventDefault()} className="absolute left-0 right-0 top-full sm:left-auto sm:right-0 sm:top-auto sm:w-80 mt-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md shadow-lg z-50 max-h-96 overflow-y-auto">
+                {searchResults.length === 0 ? (
+                  <div role="status" className="px-4 py-3 text-sm text-zinc-600 dark:text-zinc-400">
+                    No matching writing
+                  </div>
+                ) : searchResults.map((post) => (
                   <Link
                     key={post.slug}
                     href={`/writing/${post.slug}`}
+                    onClick={() => {
+                      setIsSearchOpen(false);
+                      setSearchQuery("");
+                    }}
                     className="block px-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800 border-b border-zinc-100 dark:border-zinc-800 last:border-b-0"
                   >
                     <div className="font-medium text-sm text-zinc-900 dark:text-zinc-100">
@@ -156,9 +210,15 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
 
             {/* Mobile Menu Button */}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              ref={toggleRef}
+              onClick={() => {
+                setIsSearchOpen(false);
+                setIsMobileMenuOpen((open) => !open);
+              }}
               className="md:hidden text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               <svg
                 className="w-6 h-6"
@@ -181,10 +241,11 @@ export default function Navigation({ allPosts }: { allPosts: SearchablePost[] })
 
         {/* Mobile Dropdown Menu */}
         <div
-          className={`md:hidden bg-white border-t border-zinc-200 shadow-lg overflow-hidden transition-all duration-300 ease-in-out ${
+          id="mobile-menu"
+          className={`md:hidden bg-white border-t border-zinc-200 shadow-lg overflow-y-auto transition-[max-height,opacity] duration-300 ease-in-out ${
             isMobileMenuOpen
-              ? "max-h-[500px] opacity-100"
-              : "max-h-0 opacity-0 pointer-events-none"
+              ? "max-h-[min(500px,calc(100dvh-4rem))] opacity-100"
+              : "max-h-0 opacity-0 pointer-events-none invisible"
           }`}
         >
             <div className="px-4 pt-4 pb-6 space-y-4">

@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+export const metadata = { title: "Contact · Matthew Wong" };
+
 export default function ContactPage() {
   return (
     <div className="min-h-screen">

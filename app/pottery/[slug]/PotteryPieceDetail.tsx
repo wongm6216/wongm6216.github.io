@@ -48,6 +48,9 @@ export default function PotteryPieceDetail({ piece }: PotteryPieceDetailProps) {
                 {piece.images.map((image, index) => (
                   <button
                     key={index}
+                    type="button"
+                    aria-label={`${piece.title} - view ${index + 1}`}
+                    aria-pressed={currentImageIndex === index}
                     onClick={() => setCurrentImageIndex(index)}
                     className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-colors ${
                       currentImageIndex === index

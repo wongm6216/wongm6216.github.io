@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -151,6 +152,18 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return Object.keys(projectData).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projectData[slug];
+  return {
+    title: project ? `${project.title} · Matthew Wong` : "Project · Matthew Wong",
+  };
 }
 
 export default async function ProjectDetailPage({

@@ -1,3 +1,5 @@
+export const metadata = { title: "About · Matthew Wong" };
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen">

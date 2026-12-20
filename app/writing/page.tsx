@@ -1,6 +1,8 @@
 import { getAllPosts } from "@/lib/posts";
 import BlogPostCard from "../components/BlogPostCard";
 
+export const metadata = { title: "Writing · Matthew Wong" };
+
 export default function WritingPage() {
   const allPosts = getAllPosts();
 

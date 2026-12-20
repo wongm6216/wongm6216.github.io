@@ -1,3 +1,5 @@
+export const metadata = { title: "Bookshelf · Matthew Wong" };
+
 export default function BookshelfPage() {
   return (
     <div className="min-h-screen">

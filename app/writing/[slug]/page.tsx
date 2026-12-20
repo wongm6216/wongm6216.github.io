@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
+import { cache } from "react";
 import { getPostBySlug, getAllPosts } from "@/lib/posts";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -16,15 +18,27 @@ export async function generateStaticParams() {
   }));
 }
 
+const loadPost = cache(getPostBySlug);
+
+export async function generateMetadata({
+  params,
+}: PostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await loadPost(slug);
+  return {
+    title: post?.title ? `${post.title} · Matthew Wong` : "Post · Matthew Wong",
+  };
+}
+
 export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await loadPost(slug);
 
   if (!post) {
     notFound();
   }
 
-  const formattedDate = post.date ? format(new Date(post.date), "MMMM dd, yyyy") : "";
+  const formattedDate = post.date ? format(parseISO(post.date), "MMMM dd, yyyy") : "";
 
   return (
     <div className="min-h-screen">
