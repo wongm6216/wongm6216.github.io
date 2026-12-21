@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Notice - Arbor</title>
+<style>
+  :root {
+    --cream: #faf5e6;
+    --cream-dark: #f0e8d0;
+    --green: #1f4d2e;
+    --green-light: #2f6b43;
+    --ink: #22281f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  a { color: var(--green); text-underline-offset: 2px; }
+  a:hover { color: var(--green-light); }
+  a:focus-visible {
+    outline: 3px solid var(--green-light);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--green);
+    color: var(--cream);
+    padding: 0.5rem 1rem;
+  }
+  .skip:focus { left: 0; z-index: 10; }
+  header {
+    background: var(--green);
+    color: var(--cream);
+    padding: 1.5rem 1rem;
+  }
+  header .inner, main, footer {
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+  header a { color: var(--cream); }
+  header p { margin: 0 0 0.5rem; }
+  h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+  main { padding: 1.5rem 1rem 2rem; }
+  h2 {
+    color: var(--green);
+    font-size: 1.35rem;
+    margin: 2.25rem 0 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid var(--cream-dark);
+  }
+  ul { padding-left: 1.4rem; }
+  li { margin-bottom: 0.4rem; }
+  .summary {
+    background: var(--cream-dark);
+    border-left: 5px solid var(--green);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+  }
+  footer {
+    padding: 1rem 1rem 2.5rem;
+    font-size: 0.95rem;
+    border-top: 2px solid var(--cream-dark);
+  }
+  @media (max-width: 480px) {
+    body { font-size: 1rem; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="inner">
+    <p><a href="/arbor/">&larr; Back to Arbor</a></p>
+    <h1>Arbor Privacy Notice</h1>
+  </div>
+</header>
+<main id="content">
+  <p>Arbor is an independent course planner made by Matt Wong. This notice explains what information Arbor handles, where it goes, and what choices you have. It is a plain-language description of how the service works and is not a contract or a legal guarantee.</p>
+
+  <div class="summary">
+    <p><strong>In short.</strong> Your plans stay in your browser by default. You do not need an account to use Arbor. If you choose to sign in with Google and press Save to cloud, a copy of your workspace is stored with Supabase. Arbor does not sell your data and does not use it for advertising.</p>
+  </div>
+
+  <h2>Using Arbor without an account</h2>
+  <ul>
+    <li>Normal plans autosave locally in your browser. No login is needed.</li>
+    <li>A guest tab is temporary and its contents are not kept after the tab is closed.</li>
+    <li>Export backups are files you create and save yourself. They are private to you unless you share them.</li>
+    <li>You can clear your plans at any time through Settings in your browser.</li>
+  </ul>
+
+  <h2>Hosting and request logs</h2>
+  <p>Arbor is hosted on GitHub Pages. Like most web hosts, GitHub may log requests to its servers, which can include details such as your IP address, browser type, and the pages you request. Those logs are handled by GitHub under its own policies. Arbor includes no external scripts, fonts, or other third-party assets on this page.</p>
+
+  <h2>Optional sign-in with Google</h2>
+  <p>Signing in is optional and is only needed if you want a cloud backup.</p>
+  <ul>
+    <li>Sign-in uses Google and is handled by Supabase Auth.</li>
+    <li>Google shares your basic profile and email identity with Supabase Auth so that your account can be created and recognized.</li>
+    <li>Arbor does not access your Gmail or your Google Drive.</li>
+    <li>Your sign-in session is stored in your browser tab.</li>
+    <li>Signing out leaves your local data on your device.</li>
+  </ul>
+
+  <h2>Saving to the cloud</h2>
+  <p>Nothing is sent to the cloud automatically. Only when you explicitly choose Save to cloud in Settings does Arbor store your full workspace. This includes grades, schedules, preferences, and notes. The data is stored with Supabase in the United States.</p>
+  <ul>
+    <li>Importing a cloud backup adds copies of the data to your workspace.</li>
+    <li>Row level security policies are used to keep separate accounts apart from each other.</li>
+    <li>The operator of Arbor and the infrastructure providers, including Supabase, have administrative access to stored data. The data is not end-to-end encrypted, so please consider this before saving sensitive information.</li>
+  </ul>
+
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li>A cloud backup is kept until you replace it with a newer one or delete it using Delete cloud copy in Settings.</li>
+    <li>Authentication records are kept separately from the backup. Deleting the cloud copy does not remove them.</li>
+    <li>To have your account deleted, please contact <a href="mailto:wongm6216@gmail.com">wongm6216@gmail.com</a>.</li>
+    <li>Logs and backups held by providers may persist for a period set by each provider&rsquo;s own policies.</li>
+  </ul>
+
+  <h2>Google user data</h2>
+  <p>Data received from Google is used only to let you log in and to operate your account backup. It is not used for any other purpose. Arbor&rsquo;s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>No sale and no advertising</h2>
+  <p>Arbor does not sell your information and does not use it for advertising.</p>
+
+  <h2>Contact</h2>
+  <p>If you have questions about this notice or your data, write to <a href="mailto:wongm6216@gmail.com">wongm6216@gmail.com</a>.</p>
+</main>
+<footer>
+  <p><a href="/arbor/">Back to Arbor</a></p>
+</footer>
+</body>
+</html>
