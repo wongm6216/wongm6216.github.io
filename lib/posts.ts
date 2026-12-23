@@ -64,7 +64,15 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 
     // Convert markdown to HTML
     const processedContent = await remark().use(remarkHtml).process(content);
-    const contentHtml = processedContent.toString();
+    // Use image titles as captions for standalone images after Markdown sanitization.
+    let contentHtml = processedContent.toString();
+    if (slug === "what-do-we-owe-an-artificial-mind") {
+      contentHtml = contentHtml.replace(
+        /<p>(<img [^>]*? title="([^"]+)"[^>]*>)<\/p>/g,
+        (_, image: string, caption: string) =>
+          `<figure>${image.replace(/ title="[^"]+"/, "")}<figcaption>${caption}</figcaption></figure>`
+      );
+    }
 
     return {
       slug,

@@ -173,3 +173,33 @@ body {
   border-top-color: rgba(255, 255, 255, 0.1);
 }
 
+
+.prose figure {
+  clear: both;
+  margin: 2rem auto;
+  max-width: 44rem;
+}
+.prose figure img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+.prose figcaption {
+  margin: 0.55rem auto 0;
+  max-width: 38rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0.75;
+  text-wrap: balance;
+}
+.prose figure:has(img[src$="/magritte.png"]) {
+  width: min(78%, 16rem);
+}
+@media (min-width: 44rem) {
+  .prose figure:has(img[src$="/magritte.png"]) {
+    float: right;
+    width: min(34%, 17rem);
+    margin: 0.35rem 0 1rem 1.75rem;
+  }
+}
