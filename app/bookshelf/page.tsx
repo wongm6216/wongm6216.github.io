@@ -11,6 +11,7 @@ export default function BookshelfPage() {
         <ul className="list-disc list-inside space-y-2 text-zinc-900 dark:text-zinc-100">
           <li><span className="font-bold">Empress Orchid</span> - Anchee Min</li>
           <li><span className="font-bold">Pachinko</span> - Min Jin Lee</li>
+          <li><span className="font-bold">Free Food for Millionaires</span> - Min Jin Lee</li>
           <li>Stay True - Hua Hsu</li>
           <li><span className="font-bold">Wild Swans</span> - Jung Chang</li>
           <li>The Buddha in the Attic - Julie Otsuka</li>
