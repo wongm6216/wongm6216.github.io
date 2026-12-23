@@ -58,6 +58,19 @@ export default async function PostPage({ params }: PostPageProps) {
             {formattedDate && (
               <p className="text-zinc-600 dark:text-zinc-400">{formattedDate}</p>
             )}
+            {slug === "what-do-we-owe-an-artificial-mind" && (
+              <div className="mt-2 text-zinc-600 dark:text-zinc-400">
+                <p className="italic">Originally written for ESF 30A at Stanford University.</p>
+                <a
+                  href="/Interpreting_the_Artificial_Mind.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-4 px-6 py-2 bg-black text-white font-medium rounded-md hover:opacity-90 transition-opacity w-fit"
+                >
+                  Original PDF
+                </a>
+              </div>
+            )}
           </header>
 
           <div
