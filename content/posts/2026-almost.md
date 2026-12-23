@@ -1,5 +1,5 @@
 ---
-title: "2026, Almost"
+title: "This Time Last Year"
 date: "2026-12-22"
 excerpt: "This time last year, I wanted to be more spontaneous. I think 2026 ended up being the most spontaneous year of my life."
 category: "essay"
