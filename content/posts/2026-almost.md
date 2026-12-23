@@ -91,7 +91,7 @@ Here’s what I have planned (though who knows which classes will remain).
 
 ## Lately
 
-Stanford asked Concourse and Stanford Root to stop, and I found my experience with Carta to be pretty shitty (I didn’t find the classes I wanted), so I made [**Arbor**](/arbor/)!
+Stanford asked OnCourse and Stanford Root to stop, and I found my experience with Carta to be pretty shitty (I didn’t find the classes I wanted), so I made [**Arbor**](/arbor/)!
 
 I’ve been tinkering with open-weight models, using Ollama to run Qwen, Inkling, Muse Glimmer and others. I want to get into model behavior research next quarter.
 
