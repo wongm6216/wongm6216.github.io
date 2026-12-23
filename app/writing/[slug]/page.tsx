@@ -50,7 +50,7 @@ export default async function PostPage({ params }: PostPageProps) {
           ← Back to Writing
         </Link>
 
-        <article>
+        <article className={slug === "2026-almost" ? "[&_ul]:list-disc" : undefined}>
           <header className="mb-8">
             <h1 className="text-4xl font-bold mb-4 text-zinc-900 dark:text-zinc-100">
               {post.title}
