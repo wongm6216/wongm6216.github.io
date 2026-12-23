@@ -55,37 +55,24 @@ There’s a subtle feeling of deceleration now that I’m back at Stanford. I’
 
 Last quarter was so fun.
 
-### Math 51 · Linear algebra and multivariable calculus
-
-Much more focused on linear algebra than multivariable calculus.
-
-So like, I skipped basically all of the lectures. Don’t do that. It ended up being more of a game of “catch up” where I would use ChatGPT to teach me all the concepts before an exam. Rosie is a good instructor though. I heard other instructors don’t use slides and she does, so it’s easier to follow.
-
-### ESF 30 · The God-Shaped Question
-
-We read and wrote about “the infinite,” ranging from Descartes, Plato and Nishitani to Wittgenstein.
-
-Most intellectually challenging class I’ve taken, and the one that changed me the most. I loved it so much. Dr. Moyer is the goat. Like what do you mean *I don’t know if you’re real?*
-
-Wrote my final essay on AI consciousness.
-
-### CEE 83N · Earthquake engineering
-
-We built a balsa wood tower and subjected it to shake tests at the end of the quarter!
-
-Most fun class. Energy was chill. Prof. Deierlein is so chill. We learned about hella interesting things, but man, we got to build a tower and then shake it til it broke!! Like what else can you ask for.
-
-### EE 14N · Things About Stuff
-
-We learned things about stuff! Haha. No, we learned about electronics and built them. Like literally any electronic gizmo or gadget you can think of.
-
-I think I’m not the target student for this. It was cool and interesting, yes, but also I don’t know what I was expecting. If you like learning about how electronics work or want to learn, take it. Otherwise don’t.
-
-The first half of the quarter was lecture and lab, and the second half was all lab. Your final project experience is very dependent on your partner. Maybe I could have had a better experience with a different partner, but it’s hard to say.
+- **Math 51 · Linear algebra and multivariable calculus**  
+  Much more focused on linear algebra than multivariable calculus.  
+  So like, I skipped basically all of the lectures. Don’t do that. It ended up being more of a game of “catch up” where I would use ChatGPT to teach me all the concepts before an exam. Rosie is a good instructor though. I heard other instructors don’t use slides and she does, so it’s easier to follow.
+- **ESF 30 · The God-Shaped Question**  
+  We read and wrote about “the infinite,” ranging from Descartes, Plato and Nishitani to Wittgenstein.  
+  Most intellectually challenging class I’ve taken, and the one that changed me the most. I loved it so much. Dr. Moyer is the goat. Like what do you mean *I don’t know if you’re real?*  
+  Wrote my final essay on AI consciousness.
+- **CEE 83N · Earthquake engineering**  
+  We built a balsa wood tower and subjected it to shake tests at the end of the quarter!  
+  Most fun class. Energy was chill. Prof. Deierlein is so chill. We learned about hella interesting things, but man, we got to build a tower and then shake it til it broke!! Like what else can you ask for.
+- **EE 14N · Things About Stuff**  
+  We learned things about stuff! Haha. No, we learned about electronics and built them. Like literally any electronic gizmo or gadget you can think of.  
+  I think I’m not the target student for this. It was cool and interesting, yes, but also I don’t know what I was expecting. If you like learning about how electronics work or want to learn, take it. Otherwise don’t.  
+  The first half of the quarter was lecture and lab, and the second half was all lab. Your final project experience is very dependent on your partner. Maybe I could have had a better experience with a different partner, but it’s hard to say.
 
 ### Outside of classes
 
-I chaired for SMUNC where I dressed up as the pope (what?) and created crisis updates, was a fellow at SAGA discussing AI safety research, and met so many amazing people.
+I chaired for [SMUNC](https://smunc.org/) where I dressed up as the pope (what?) and created crisis updates, was a fellow at [SAGA](https://saga.stanford.edu/) discussing AI safety research, and met so many amazing people.
 
 Cc Lucian, Vedika, Cyrus, Skyler, Leanna, Jayden, Emma, Ishan, Cecily, Cole, Christian, Aiden and so so so many others.
 
@@ -108,11 +95,11 @@ Stanford asked Concourse and Stanford Root to stop, and I found my experience wi
 
 I’ve been tinkering with open-weight models, using Ollama to run Qwen, Inkling, Muse Glimmer and others. I want to get into model behavior research next quarter.
 
-Most recently I’ve been doing the **MuniQuant trading competition** with Jayden. I set up an automated research loop with the open-source models to create a trading desk and try to discover alpha.
+Most recently I’ve been doing the MuniQuant trading competition with Jayden. I set up an automated research loop with the open-source models to create a trading desk and try to discover alpha.
 
 Started reading *Empress Orchid* again!
 
-Also excited to join **ValueNex** as an AI Engineering intern this spring!
+Also excited to join ValueNex as an AI Engineering intern this spring!
 
 ---
 
